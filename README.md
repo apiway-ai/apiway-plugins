@@ -1,7 +1,9 @@
 # Apiway plugin for Claude Code and Codex
 
-Connects the agent to Apiway (the MCP server) and teaches it how to build Apiway apps: create an app,
-fill its brief, update the preview, and leave publishing to the person.
+Connects the agent to Apiway (the MCP server) with two skills: `apiway-apps` — build Apiway apps
+(create, brief, update the preview, publish when the person asks) — and `apiway-workspace` — work in
+the person's account (mail, tasks, email marketing, automations, memory, generation), with sending and
+deleting only on the person's explicit yes.
 
 ## Install
 
@@ -12,8 +14,9 @@ Claude Code:
 /plugin install apiway@apiway
 ```
 
-Codex: Settings → Plugins → Add marketplace `apiway-ai/apiway-plugins` (or Upload plugin archive with
-the file from Apiway → App Factory → Connect → Codex), then press Authenticate next to Apiway.
+ChatGPT and Codex: Apiway is in their plugin directory as «Apiway — AI Workspace» — open
+https://chatgpt.com/plugins/plugin_asdk_app_6ac1b80c1e7c8191ab90cb41923ce43d (or Customize → Plugins → search Apiway),
+press Connect / +, sign in to Apiway and press Allow.
 
 Cursor has no plugin format for this — Apiway gives a one-click "Add to Cursor" link instead.
 
