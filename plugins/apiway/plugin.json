@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apiway",
   "version": "1.1.0",
-  "description": "AI website builder in chat: describe a website, landing page or business app, and Apiway builds, hosts and publishes it.",
+  "description": "AI website and app builder in chat: describe a website, landing page, business app, AI agent or bot, and Apiway builds and hosts it with its own database and web address, and publishes it on your domain.",
   "author": {
     "name": "Apiway",
     "email": "info@apiway.ai",
@@ -27,14 +27,20 @@
     "online presentation",
     "ai workspace",
     "telegram chatbot",
-    "instagram chatbot"
+    "instagram chatbot",
+    "host an app",
+    "deploy an app",
+    "app hosting",
+    "database for an app",
+    "custom domain",
+    "ai agent"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Apiway — AI Workspace",
         "shortDescription": "AI website builder & workspace",
-        "longDescription": "Create a website, a landing page, a one-page presentation of your offer, a portfolio or a business app — a CRM, a web app with sign-in, a Telegram or Instagram chatbot — by describing it in chat. Apiway asks a few questions about your business and the look you want and builds it on a hosted address. Everything lives in your Apiway AI workspace, where you can also draft an email marketing campaign for the same business.",
+        "longDescription": "Create a website, a landing page, a one-page presentation of your offer, a portfolio or a business app — a CRM, a web app with sign-in, a Telegram or Instagram chatbot — by describing it in chat. Apiway asks a few questions about your business and the look you want and builds it on a hosted address, with its own database, and puts it on your own domain when you publish. Everything lives in your Apiway AI workspace, where you can also draft an email marketing campaign for the same business.",
         "developerName": "Apiway",
         "category": "Business & Operations",
         "capabilities": [

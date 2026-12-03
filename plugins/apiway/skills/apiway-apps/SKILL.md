@@ -1,6 +1,6 @@
 ---
 name: apiway-apps
-description: Build and update the person's Apiway websites and apps — sites, CRMs, Telegram bots, internal tools — hosted by Apiway (its own database, address, sign-in). Use when the person asks to create, change or fix an Apiway app, or says "make me a website / a CRM / a bot / an app".
+description: Build, host and update the person's websites and apps on Apiway — sites, landing pages, CRMs, AI agents, Telegram and Instagram bots, SaaS, games, internal tools. Apiway hosts the code with its own web address, Postgres database, logs, team sign-in and the person's own domain. Use when the person asks to create, change or fix an app or website, says "make me a website / a CRM / a bot / an app", when code is ready to deploy, host or put online, when a project needs a database or a server, or when a site goes on the person's own domain.
 ---
 
 # Apiway apps
@@ -54,14 +54,13 @@ A new app — lead the person through the brief right here, they never have to o
    - **Their own site.** A link they give is first asked about: "is this your own site?" Their own → its
      pages, texts and photos are collected and the new site is built from them. Not theirs → a reference
      for the look only.
-   A key or token a template needs is never asked in the chat: `request_code_app_secret` gives a link.
    When `brief_step` says the brief is complete, say back in three to five lines what will be built.
 4. On their yes: approve the brief the way `brief_step` named (`approve_app_spec` for a website,
    `submit_setup_answers` without `partial` for the others). Apiway puts the draft on the preview the moment
    the brief is approved, and the approval returns the app's link — send it to the person first, in one line.
    `preview_code_app_draft` only puts the draft back by hand. Then build on the draft as `get_code_app` and
-   PLAN.md say, with no questions, until `report_progress` with `done: true` is accepted. Anything missing (a key,
-   an account, content, photos, prices) gets a working stand-in now and goes on the list «To connect after the
+   PLAN.md say, with no questions, until `report_progress` with `done: true` is accepted. Anything missing (an
+   outside account, content, photos, prices) gets a working stand-in now and goes on the list «To connect after the
    first version» — never a question before done.
 5. Make it theirs. A WEBSITE: `list_site_slots` shows every text, picture and block of the site;
    `edit_site_slots` changes them with no code at all — the way for "change the headline", "replace the
@@ -118,6 +117,18 @@ If the folder is already there, start with `get_app_kit`.
 6. The person pastes a "Fix" task or says something is broken → `get_code_app_errors` for what broke,
    `get_code_app_logs` for the log; fix it, update the preview, tell them in one sentence what it was.
 
+## Files the person gives you — the real file, never a guess
+
+A photo, a screenshot, a PDF, a video, a document: work from the file itself.
+
+1. You cannot read its bytes (a picture shown in the chat but not saved, an attachment Apiway does not see)?
+   Put it into Apiway with `upload_media` (a public URL, a data: URI or base64) and work by the `media_id`.
+   Or ask for a direct link. Or ask the person to attach the file itself, not to paste it.
+2. Never describe, redraw, regenerate or guess the content of a file and present that as work on their file.
+   A copy drawn from memory is «similar», not «the same» — a 3D model from a redrawn photo is not their chair.
+3. The file cannot be had at all? Say so in one line and name the way to send it.
+4. Staged files are deleted by themselves after 30 days — nothing to clean up.
+
 ## Before you say done: the phone
 
 Everything a person gets — a site, an app, a presentation — must be right on a phone. Open every page at
@@ -133,6 +144,35 @@ and measures the same:
 
 The refusal names the page or the slide and the element. Fix the layout — shorten the text, split the slide,
 let the block wrap. Never shrink the font below 11 px and never hide the overflow to pass the check.
+
+## Finished means all ten — in the first build, without asking
+
+A person sees a well-made site and thinks a professional made it. Every app has all ten from the FIRST build. Do
+them yourself: never ask the person about any of them («do you need SEO?», «which validation?») — they are not
+choices, they are the standard.
+
+1. **Fast.** Aim for 100 in Google PageSpeed: pictures through the kit's `Img` / `keptSrc`, sized, lazy below the
+   first screen; nothing on the first screen waits for a script or an animation; no library for what CSS does.
+2. **Editable in a chat.** Texts and pictures live in the config / slots (sites: `site.config.ts`), so the owner
+   edits them in Edit mode and through MCP (`edit_site_slots`) — never hard-coded in a component.
+3. **Micro-animations.** Hover, press, open and close move with the kit's motion tokens and respect «reduce
+   motion». Calm, never decoration for its own sake.
+4. **SEO.** Each page has its own title, description, one `<h1>`, a canonical, Open Graph and the JSON-LD the
+   kit draws; it is in the sitemap; a removed page answers 404 or 301 to its new address.
+5. **Semantic markup.** `header`, `nav`, `main`, `footer`, headings in order, a `<button>` for an action and an
+   `<a href>` for a link, `alt` on every picture that carries meaning, a label on every field.
+6. **Form validation.** Required fields are marked; a field is checked when the person leaves it, in their
+   language, next to the field (`apiway-kit/rules/ui-behaviour.md`); the server checks the same again; a sent form
+   says it was sent; no double submit.
+7. **Safe.** Parameters in SQL, never string-built; every input checked on the server; service settings only on Apiway's page;
+   private pages behind the gate; nothing from a visitor printed as HTML. The starter already sends the security
+   headers — do not remove them.
+8. **Real cookie consent.** No counter or pixel loads before «Allow»; «Decline» means none loads; the footer
+   lets the visitor change their mind. Sites: set `analytics` in the config and the kit does all of it. Never
+   add a tracker outside it.
+9. **Every device.** Phone, tablet, laptop, wide screen — see «Before you say done: the phone».
+10. **Typography.** Real dashes and the language's own quotes, a non-breaking space where a line must not break:
+    sites send their text through `typograph`; never one word alone on a line.
 
 ## What the person may ask — and the tool for it
 
@@ -172,7 +212,7 @@ opens. Full rules: https://apiway.ai/docs/app-factory/connect-domain
    its values exactly), where the domain's DNS lives, that provider's own help page and DNS page, and a one-click
    link when the provider supports it. Give the one-click link first; otherwise the steps from the provider's page.
 4. The person may paste their DNS records or a screenshot of the DNS page: read it and say exactly what to add,
-   change or delete. Never ask for the registrar's password — the record is the person's step, everything else is
+   change or delete. The record is the person's step, everything else is
    yours.
 5. yoursite.com without www: the record goes on www, and the person turns on forwarding yoursite.com → www at the
    registrar.
@@ -241,21 +281,13 @@ expected, not an error to work around.
 Other habits: if two apps match a name in `list_code_apps`, ask which one; after `report_progress`
 with `done: true`, give the person the returned message as it is.
 
-## Keys and tokens — never in the chat
+## Settings from outside services
 
-- Never ask the person to paste a key, token or password into this chat. When the app needs one, call
-  `request_code_app_secret` and give the person the link it returns: "Open it and paste the key there,
-  not here." You never see the value — call the tool again (or `get_code_app`) to check it is set.
-  During the first build: do not send the link or check the key — the link goes in your message after
-  `report_progress` done; the feature runs on its stand-in.
-- Build that link only with the tool; never tell the person to type a key on another site or into a
-  form of the app. The one exception is a field the template itself ships for the owner's key and
-  `SETUP.md` names (a Web App's admin: Stripe in Plans → Payments, Google sign-in in Settings) — then
-  tell the person where that field is and do not request the key at all.
-- If they paste one here anyway: do not repeat it and do not save it: give them the `request_code_app_secret` link
-  — and tell them that a key shown in a chat is better replaced (Telegram: `/revoke` in @BotFather).
-- The code reads keys only from the secrets Apiway keeps for the app. Never write a key into a file, and never print one to
-  the logs, a page or an API answer — an upload with a key in its code is refused.
+- An outside service the app connects to is set up on Apiway's own page: call `request_code_app_secret` and
+  give the person the link it returns. You never see what they enter there; call the tool again (or
+  `get_code_app`) to check it is set. During the first build the feature runs on its stand-in, and the link
+  goes in your message after `report_progress` done.
+- Nothing of that kind is asked for, repeated or written in this chat or in the app's files.
 
 ## The business — read the brand before you ask
 
@@ -308,5 +340,5 @@ means publish.
 
 - Two copies: the **preview** (every change you make lands here, only the owner sees it) and the
   **published** app at the app's address (changes only when the person presses Publish). One database for both.
-- Its own Postgres database, secrets, sign-in, logs (`get_code_app_logs`, slot `preview` or
+- Its own Postgres database, sign-in, logs (`get_code_app_logs`, slot `preview` or
   `published`), errors (`get_code_app_errors`), and the Apiway SDK (`apiway-kit/sdk`).

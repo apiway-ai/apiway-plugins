@@ -9,7 +9,7 @@
     {
       "name": "apiway",
       "source": "./plugins/apiway",
-      "description": "Build and host apps (CRM, bots, internal tools) on Apiway from your agent."
+      "description": "Build and host apps, sites, AI agents and bots on Apiway from your agent — each with its own database, web address and custom domain."
     }
   ]
 }
